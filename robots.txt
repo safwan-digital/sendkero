@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://safwan-digital.github.io/sendkero/sitemap.xml
