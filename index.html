@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SendKero — Send big files. Store nothing.</title>
+<meta name="description" content="SendKero lets you send big files straight from your device to theirs. Nothing is uploaded, nothing is stored, and sending is always free with no account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="./">Send<span>Kero</span></a>
+    <button id="signInBtn" class="btn btn-outline" type="button">Sign in</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="hero-line">Free to send &middot; No account needed &middot; Nothing kept by us</p>
+      <h1>Send big files.<br>Store nothing.</h1>
+      <p class="subline">Pick your files, share one simple code, and they go straight from your device to theirs. Nothing is uploaded, nothing is stored, and there is nothing to delete afterwards.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap">
+      <div class="tool-card">
+
+        <div class="tool-grid">
+          <!-- SEND -->
+          <div class="panel" id="sendPanel">
+            <h2>Send files</h2>
+
+            <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Choose files to send">
+              <p class="drop-title">Drop files here</p>
+              <p class="drop-sub">or</p>
+              <button id="browseBtn" class="btn btn-gold" type="button">Choose files</button>
+              <input id="fileInput" type="file" multiple hidden>
+            </div>
+
+            <ul id="fileList" class="file-list"></ul>
+
+            <button id="createCodeBtn" class="btn btn-gold btn-wide" type="button" disabled>Create my send code</button>
+
+            <div id="codeArea" class="code-area" hidden>
+              <p class="code-label">Your send code</p>
+              <p id="bigCode" class="big-code">------</p>
+              <p class="share-link-wrap"><span id="shareLink" class="share-link"></span></p>
+              <div class="code-actions">
+                <button id="copyLinkBtn" class="btn btn-outline" type="button">Copy link</button>
+              </div>
+              <div id="qrBox" class="qr-box" aria-label="Code picture to scan"></div>
+              <p class="qr-note">The other person can scan this picture with their phone camera to open the link.</p>
+            </div>
+
+            <div class="progress-block" id="sendProgressBlock" hidden>
+              <div class="progress-head">
+                <span id="sendProgressLabel">Waiting&hellip;</span>
+                <span id="sendProgressPct">0%</span>
+              </div>
+              <div class="progress-track"><div id="sendProgressBar" class="progress-bar"></div></div>
+            </div>
+
+            <p id="sendStatus" class="status" role="status"></p>
+          </div>
+
+          <div class="divider" aria-hidden="true"><span>or</span></div>
+
+          <!-- RECEIVE -->
+          <div class="panel" id="receivePanel">
+            <h2>Receive files</h2>
+            <p class="panel-sub">Got a code from someone? Type it here and your files will come straight to this device.</p>
+
+            <label class="field-label" for="codeInput">Send code</label>
+            <div class="receive-row">
+              <input id="codeInput" class="code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. k7m2qx">
+              <button id="connectBtn" class="btn btn-gold" type="button">Connect</button>
+            </div>
+
+            <div class="progress-block" id="receiveProgressBlock" hidden>
+              <div class="progress-head">
+                <span id="receiveProgressLabel">Waiting&hellip;</span>
+                <span id="receiveProgressPct">0%</span>
+              </div>
+              <div class="progress-track"><div id="receiveProgressBar" class="progress-bar"></div></div>
+              <p id="receiveSpeed" class="speed-line"></p>
+            </div>
+
+            <ul id="receivedList" class="file-list received-list"></ul>
+
+            <p id="receiveStatus" class="status" role="status"></p>
+          </div>
+        </div>
+
+        <p class="limits-note">Please keep this page open on both devices until the sending finishes. Very large files also depend on how much room your device has free while it works.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="wrap benefits-grid">
+      <div class="benefit">
+        <h3>Any size</h3>
+        <p>Send a small photo or a huge video. There is no small size limit getting in your way.</p>
+      </div>
+      <div class="benefit">
+        <h3>Nothing stored</h3>
+        <p>Your files travel straight from your device to theirs. They never sit with us, so there is nothing of yours for anyone to find later.</p>
+      </div>
+      <div class="benefit">
+        <h3>No sign-up</h3>
+        <p>No account, no forms, no waiting. Open the page, pick your files, share the code, done.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><strong>100% free to use</strong><span>every send, every day</span></div>
+      <div class="stat"><strong>0 files stored</strong><span>nothing is kept by us</span></div>
+      <div class="stat"><strong>No size cap</strong><span>send the whole folder&rsquo;s worth</span></div>
+      <div class="stat"><strong>1 simple code</strong><span>all the other person needs</span></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2 class="section-title">How it works</h2>
+      <div class="steps-grid">
+        <div class="step">
+          <p class="step-num">1</p>
+          <h3>Pick your files</h3>
+          <p>Choose the files on this device and press the button to get your send code.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">2</p>
+          <h3>Share the code</h3>
+          <p>Send the code, the link, or the scan picture to the person you want to reach.</p>
+        </div>
+        <div class="step">
+          <p class="step-num">3</p>
+          <h3>They save the files</h3>
+          <p>They type the code, the files come straight to their device, and they save them. That is all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">SendKero — Send big files. Store nothing.</p>
+    <p class="footer-sub">Free to use. No account needed to send or receive.</p>
+  </div>
+</footer>
+
+<div id="signInModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
+    <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">&times;</button>
+    <h2 id="signInTitle">Sign in — coming soon</h2>
+    <p>Soon you will be able to sign in to see your past sends and to send files to someone who is not online yet.</p>
+    <p>Sending is always free, and you will never need an account to send or receive a file.</p>
+    <button id="modalOkBtn" class="btn btn-gold btn-wide" type="button">Got it</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
